@@ -1,0 +1,43 @@
+:root { --ink:#1b2430; --muted:#5d6877; --line:#d9dee5; --bg:#f3f5f7; --panel:#fff; --accent:#0b6b4f; --soft:#e2f1eb; --bad:#b3261e; --bad-soft:#fbe9e7; }
+* { box-sizing:border-box; }
+[hidden] { display:none !important; }
+body { margin:0; font:15px/1.45 system-ui,sans-serif; color:var(--ink); background:var(--bg); }
+h1,h2,p { margin:0; } h1 { font-size:22px; } h2 { font-size:17px; }
+button,input,textarea,select { font:inherit; color:inherit; border:1px solid var(--line); border-radius:6px; background:var(--panel); padding:7px 11px; }
+button { cursor:pointer; } button:disabled { opacity:.5; cursor:default; }
+:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
+.primary { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:600; }
+.muted { color:var(--muted); } .error { color:var(--bad); } .error:empty { display:none; } .pad { padding:24px 12px; }
+.login { max-width:340px; margin:14vh auto; padding:28px; background:var(--panel); border:1px solid var(--line); border-radius:10px; display:grid; gap:14px; }
+.login label { display:grid; gap:4px; }
+#app { height:100dvh; display:flex; flex-direction:column; }
+header { display:flex; align-items:center; gap:16px; padding:10px 16px; background:var(--panel); border-bottom:1px solid var(--line); }
+nav { display:flex; gap:4px; flex:1; } nav button { border-color:transparent; } nav [aria-current] { background:var(--soft); color:var(--accent); font-weight:600; }
+#connection { color:var(--bad); }
+.count { background:var(--bad); color:#fff; border-radius:9px; padding:0 7px; font-size:13px; }
+#leads { flex:1; min-height:0; display:flex; }
+.list { flex:1; min-width:0; display:flex; flex-direction:column; padding:12px 16px; gap:10px; }
+.scroll { overflow:auto; background:var(--panel); border:1px solid var(--line); border-radius:8px; } .list .scroll { flex:1; }
+table { width:100%; border-collapse:collapse; } th,td { text-align:left; padding:9px 12px; border-bottom:1px solid var(--line); white-space:nowrap; }
+th { position:sticky; top:0; background:var(--panel); color:var(--muted); font-size:13px; font-weight:600; }
+td { font-variant-numeric:tabular-nums; } td.wrap { white-space:normal; min-width:240px; overflow-wrap:anywhere; }
+#rows tr { cursor:pointer; } #rows tr:hover { background:var(--bg); } #rows tr.selected { background:var(--soft); }
+td .name { border:0; background:none; padding:0; font-weight:600; text-align:left; } td select { padding:3px 6px; }
+.tag { font-size:12px; padding:1px 7px; border-radius:9px; background:var(--soft); color:var(--accent); margin-left:6px; } .tag.bad { background:var(--bad-soft); color:var(--bad); }
+.chat { width:390px; background:var(--panel); border-left:1px solid var(--line); display:flex; flex-direction:column; }
+.chat>* { margin:0 14px 10px; } .chat-head { display:flex; justify-content:space-between; align-items:start; margin-top:14px; }
+dl { margin:8px 0 0; display:grid; gap:6px; } dt { color:var(--muted); font-size:13px; } dd { margin:0; overflow-wrap:anywhere; }
+.messages { flex:1; min-height:120px; overflow:auto; display:flex; flex-direction:column; gap:8px; margin:0 0 10px; padding:14px; background:var(--bg); }
+.msg { max-width:82%; padding:8px 11px; border-radius:10px; background:var(--panel); align-self:flex-start; white-space:pre-wrap; overflow-wrap:anywhere; }
+.msg.out { align-self:flex-end; background:#d3eadf; } .msg.failed { background:var(--bad-soft); }
+.msg small { display:block; color:var(--muted); margin-top:3px; } .msg button { margin-top:6px; padding:3px 9px; }
+.unlinked { display:grid; gap:8px; } .unlinked>div { display:flex; flex-wrap:wrap; gap:6px; max-height:120px; overflow:auto; }
+.routes { display:flex; flex-wrap:wrap; gap:6px; } .routes [aria-pressed=true] { background:var(--soft); color:var(--accent); font-weight:600; }
+#linker { display:flex; gap:8px; } #linker select { flex:1; min-width:0; }
+.window { font-size:13px; color:var(--muted); }
+#composer { display:flex; gap:8px; } #composer textarea { flex:1; resize:none; }
+.health { overflow:auto; padding:18px 16px; display:grid; gap:24px; align-content:start; } .health section { display:grid; gap:8px; min-width:0; }
+@media (max-width:820px) {
+  header { gap:8px; padding:8px 10px; } header strong { display:none; } .list { padding:10px; }
+  .chat { position:fixed; inset:0; width:auto; border:0; }
+}

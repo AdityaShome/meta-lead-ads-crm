@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lead CRM</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<form id="login" class="login" hidden>
+  <h1>Lead CRM</h1>
+  <label>Email <input name="email" type="email" autocomplete="username" required></label>
+  <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+  <p class="error" role="alert"></p>
+  <button class="primary">Sign in</button>
+</form>
+
+<div id="app" hidden>
+  <header>
+    <strong>Lead CRM</strong>
+    <nav>
+      <button data-view="leads" aria-current="page">Leads</button>
+      <button data-view="health">Health <span id="problems" class="count" hidden></span></button>
+    </nav>
+    <span id="connection" role="status"></span>
+    <button id="signout">Sign out</button>
+  </header>
+
+  <main id="leads">
+    <section class="list">
+      <input id="search" type="search" placeholder="Search name, phone, location" aria-label="Search leads">
+      <div id="unlinked" class="unlinked" hidden>
+        <h2>Chats not linked to a lead</h2>
+        <div id="unlinked-chats"></div>
+      </div>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Name</th><th>Phone</th><th>Budget</th><th>Location</th><th>Form</th><th>Submitted (IST)</th><th>Stage</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <p id="empty" class="muted pad" hidden></p>
+      </div>
+    </section>
+    <section id="chat" class="chat" hidden>
+      <div class="chat-head">
+        <div><h2 id="chat-name"></h2><p id="chat-phone" class="muted"></p></div>
+        <button id="close" aria-label="Close conversation">Close</button>
+      </div>
+      <div id="routes" class="routes" role="group" aria-label="Channel" hidden></div>
+      <form id="linker" hidden>
+        <select id="link-lead" aria-label="Lead this chat belongs to" required></select>
+        <button class="primary">Link</button>
+      </form>
+      <button id="unlink" hidden>Wrong lead? Unlink this chat</button>
+      <details id="answers-box"><summary>Form answers</summary><dl id="answers"></dl></details>
+      <div id="messages" class="messages" aria-live="polite"></div>
+      <p id="window" class="window"></p>
+      <form id="composer">
+        <textarea id="text" rows="2" maxlength="4096" aria-label="Message"></textarea>
+        <button id="send" class="primary">Send</button>
+      </form>
+      <button id="template" class="primary wide">Send first message (template)</button>
+      <p id="send-error" class="error" role="alert"></p>
+    </section>
+  </main>
+
+  <main id="health" class="health" hidden>
+    <section><h2>Missed-lead check</h2><p id="last-run"></p></section>
+    <section><h2>Waiting or failed steps</h2><div class="scroll"><table>
+      <thead><tr><th>Step</th><th>Lead ID</th><th>Status</th><th>Tries</th><th>Next try (IST)</th><th>Last error</th><th></th></tr></thead>
+      <tbody id="jobs"></tbody></table></div></section>
+    <section><h2>Failure log</h2><div class="scroll"><table>
+      <thead><tr><th>Time (IST)</th><th>Step</th><th>Lead ID</th><th>Try</th><th>Error</th></tr></thead>
+      <tbody id="failures"></tbody></table></div></section>
+  </main>
+</div>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
